@@ -30,6 +30,10 @@ def question3a():
     noise = None
     livingReward = None
     "*** YOUR CODE HERE ***"
+    # A strongly negative step cost makes reaching the nearest canyon end early.
+    discount = 1.0
+    noise = 0.5
+    livingReward = -2.0
     return discount, noise, livingReward
 
 
@@ -39,6 +43,10 @@ def question3b():
     noise = None
     livingReward = None
     "*** YOUR CODE HERE ***"
+    # A low discount prefers the close Berg and no noise keeps the edge route reliable.
+    discount = 0.1
+    noise = 0.0
+    livingReward = 0.0
     return discount, noise, livingReward
 
 
@@ -48,6 +56,10 @@ def question3c():
     noise = None
     livingReward = None
     "*** YOUR CODE HERE ***"
+    # A high discount values the far terminal, while the default noise permits a safe route.
+    discount = 0.9
+    noise = 0.2
+    livingReward = 0.0
     return discount, noise, livingReward
 
 
@@ -57,6 +69,10 @@ def question3d():
     noise = None
     livingReward = None
     "*** YOUR CODE HERE ***"
+    # A negative step cost discourages safe wandering and favors a shorter risky route.
+    discount = 0.9
+    noise = 0.2
+    livingReward = -1.0
     return discount, noise, livingReward
 
 
@@ -66,4 +82,8 @@ def question3e():
     noise = None
     livingReward = None
     "*** YOUR CODE HERE ***"
+    # A positive step reward with no noise makes cycles more valuable than any terminal.
+    discount = 1.0
+    noise = 0.0
+    livingReward = 0.1
     return discount, noise, livingReward

@@ -37,7 +37,12 @@ def computeQValue(mdp, values, state, action, discount):
                   p * (R(s, a, s') + discount * values[s'])
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    # Add the discounted result from every possible next state.
+    qValue = 0.0
+    for nextState, probability in mdp.getTransitionStatesAndProbs(state, action):
+        reward = mdp.getReward(state, action, nextState)
+        qValue += probability * (reward + discount * values[nextState])
+    return qValue
 
 
 # ----------------------------------------------------------------------
@@ -69,7 +74,24 @@ class ValueIterationAgent:
         self.values must hold V_iterations.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        # Build a complete new value dictionary for each batch update.
+        for iteration in range(self.iterations):
+            newValues = {}
+            for state in self.mdp.getStates():
+                if self.mdp.isTerminal(state):
+                    newValues[state] = 0.0
+                    continue
+
+                actions = self.mdp.getPossibleActions(state)
+                if not actions:
+                    newValues[state] = 0.0
+                    continue
+
+                qValues = [computeQValue(self.mdp, self.values, state, action, self.discount)
+                           for action in actions]
+                newValues[state] = max(qValues)
+
+            self.values = newValues
 
     def getValue(self, state):
         """The value of a state (after value iteration)."""
@@ -78,7 +100,7 @@ class ValueIterationAgent:
     def getQValue(self, state, action):
         """Q2: the Q-value of (state, action) computed from self.values."""
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return computeQValue(self.mdp, self.values, state, action, self.discount)
 
     def getPolicy(self, state):
         """
@@ -87,7 +109,19 @@ class ValueIterationAgent:
         None for a terminal state.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        actions = self.mdp.getPossibleActions(state)
+        if not actions:
+            return None
+
+        # Iterate in the given action order so earlier actions win ties.
+        bestAction = actions[0]
+        bestQValue = self.getQValue(state, bestAction)
+        for action in actions[1:]:
+            qValue = self.getQValue(state, action)
+            if qValue > bestQValue:
+                bestAction = action
+                bestQValue = qValue
+        return bestAction
 
     def getAction(self, state):
         return self.getPolicy(state)
